@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="losowaniev5.MainPage"
+             BackgroundColor="#FFF0F5">
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20" RowSpacing="10">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="LISTA" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   TextColor="#D02090"/>
+            <Entry x:Name="NazwaKlasyEntry" 
+                   Placeholder="Klasa " 
+                   TextColor="#C71585" 
+                   PlaceholderColor="#DB7093"
+                   BackgroundColor="#FFE4E1"/>
+            <Grid ColumnDefinitions="*,*">
+                <Button Grid.Column="0" Text="WCZYTAJ" Clicked="OnWczytajClicked" 
+                        Margin="5" BackgroundColor="#FF69B4" TextColor="White"/>
+                <Button Grid.Column="1" Text="ZAPISZ" Clicked="OnZapiszClicked" 
+                        Margin="5" BackgroundColor="#C71585" TextColor="White"/>
+            </Grid>
+
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="5">
+                <Entry x:Name="NowyUczenEntry" 
+                       Placeholder="Imię i Nazwisko" 
+                       TextColor="#C71585"
+                       BackgroundColor="White"/>
+                <Button Grid.Column="1" Text="DODAJ" Clicked="OnDodajUczniaClicked" 
+                        BackgroundColor="#DB7093" TextColor="White"/>
+            </Grid>
+        </VerticalStackLayout>
+
+        <Frame Grid.Row="1" Margin="0,10" Padding="5" 
+               BorderColor="#FFB6C1" BackgroundColor="White" 
+               CornerRadius="15">
+            <CollectionView x:Name="ListaView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="Auto, *" Padding="10">
+                            <CheckBox IsChecked="{Binding CzyObecny}" VerticalOptions="Center" Color="#FF1493"/>
+                            <Label Grid.Column="1" Text="{Binding Nazwa}" 
+                                   TextColor="#8B008B" FontSize="18" 
+                                   VerticalOptions="Center" FontAttributes="Bold"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Frame>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="10">
+            <Button Text="LOSUJ" 
+                    Clicked="OnLosujClicked" 
+                    HeightRequest="65" 
+                    BackgroundColor="#FF1493" 
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="30"/>
+
+            <Frame BackgroundColor="#FFDDF4" HasShadow="False" BorderColor="#FF69B4" CornerRadius="10">
+                <Label x:Name="WynikLabel" 
+                       Text="Kto?" 
+                       HorizontalOptions="Center" 
+                       FontSize="20" 
+                       FontAttributes="Bold" 
+                       TextColor="#C71585"/>
+            </Frame>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>
